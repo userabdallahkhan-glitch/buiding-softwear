@@ -39,10 +39,11 @@ jobs:
       - name: Deploy files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ftp.shoaib.standardtouch.com
+          server: 91.204.209.14
           username: ${{ secrets.SECRET_NAME }}
           password: ${{ secrets.SECRET_PASSWORD }}
           port: 21
+          security: loose
           server-dir: ./
           exclude: |
             **/.git*
