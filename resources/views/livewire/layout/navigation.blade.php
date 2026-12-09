@@ -31,7 +31,8 @@ new class extends Component
         </div>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 sm:gap-4">
+        <x-theme-toggle />
         <livewire:language-switcher />
 
         <x-dropdown align="right" width="48">

@@ -1,3 +1,89 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html.dark {
+        color-scheme: dark;
+    }
+
+    html.dark body {
+        @apply bg-slate-950 text-slate-100;
+    }
+
+    html.dark input:not([type='checkbox']):not([type='radio']):not([type='file']),
+    html.dark select,
+    html.dark textarea {
+        @apply bg-slate-900 border-slate-700 text-slate-100 placeholder-slate-400;
+    }
+}
+
+html.dark .bg-white {
+    background-color: #0f172a;
+}
+
+html.dark .bg-gray-50 {
+    background-color: #1e293b;
+}
+
+html.dark .bg-gray-100 {
+    background-color: #1e293b;
+}
+
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover {
+    background-color: #334155;
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+}
+
+html.dark .text-gray-900 {
+    color: #f8fafc;
+}
+
+html.dark .text-gray-800 {
+    color: #e2e8f0;
+}
+
+html.dark .text-gray-700 {
+    color: #cbd5e1;
+}
+
+html.dark .text-gray-600 {
+    color: #94a3b8;
+}
+
+html.dark .text-gray-500 {
+    color: #94a3b8;
+}
+
+html.dark .text-indigo-900 {
+    color: #c7d2fe;
+}
+
+html.dark .text-indigo-700 {
+    color: #a5b4fc;
+}
+
+html.dark .text-indigo-600 {
+    color: #818cf8;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/40,
+html.dark .bg-indigo-50\/30,
+html.dark .bg-indigo-50\/60 {
+    background-color: rgba(49, 46, 129, 0.35);
+}
+
+html.dark .border-indigo-100,
+html.dark .border-indigo-200,
+html.dark .border-indigo-300 {
+    border-color: rgba(99, 102, 241, 0.4);
+}

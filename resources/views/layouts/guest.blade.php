@@ -12,11 +12,22 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
+        <script>
+            (function () {
+                const applyTheme = () => {
+                    const isDark = localStorage.getItem('theme') === 'dark';
+                    document.documentElement.classList.toggle('dark', isDark);
+                };
+                applyTheme();
+                document.addEventListener('livewire:navigated', applyTheme);
+            })();
+        </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased bg-gray-100">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
-            <div class="w-full max-w-md flex justify-end px-4 sm:px-0 mb-4">
+            <div class="w-full max-w-md flex items-center justify-end gap-2 px-4 sm:px-0 mb-4">
+                <x-theme-toggle />
                 <livewire:language-switcher />
             </div>
 
