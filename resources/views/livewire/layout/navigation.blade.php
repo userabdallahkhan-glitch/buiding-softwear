@@ -32,6 +32,7 @@ new class extends Component
     </div>
 
     <div class="flex items-center gap-3 sm:gap-4">
+        <livewire:notification-bell />
         <x-theme-toggle />
         <livewire:language-switcher />
 

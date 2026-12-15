@@ -19,7 +19,7 @@ use Livewire\Livewire;
 
 beforeEach(function () {
     $this->seed([RoleAndPermissionSeeder::class, SocietyDemoSeeder::class]);
-    app(InvoiceGeneratorService::class)->generateForMonth('2026-12');
+    app(InvoiceGeneratorService::class)->generateForMonth('2026-12', now()->addDays(10));
 });
 
 test('resident uploads upi proof, treasurer approves partial then full payment, and pdf receipt downloads', function () {
