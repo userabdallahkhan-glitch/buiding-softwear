@@ -23,6 +23,8 @@ use Livewire\Component;
 class Index extends Component
 {
     // Schedule form
+    public ?int $editingScheduleId = null;
+
     public string $scheduleSource = 'municipal';
 
     public string $slotName = '';
@@ -72,6 +74,32 @@ class Index extends Component
         $this->tankerVendorId = Vendor::query()->where('service', 'like', '%Water%')->value('id');
     }
 
+    public function editSchedule(int $scheduleId): void
+    {
+        abort_unless(Auth::user()->can('water.manage'), 403);
+
+        $schedule = WaterSchedule::query()->findOrFail($scheduleId);
+
+        $this->editingScheduleId = $schedule->id;
+        $this->scheduleSource = $schedule->source->value;
+        $this->slotName = $schedule->slot_name;
+        $this->startTime = substr((string) $schedule->start_time, 0, 5);
+        $this->endTime = substr((string) $schedule->end_time, 0, 5);
+        $this->scheduleNotes = (string) ($schedule->notes ?? '');
+        $this->resetValidation();
+    }
+
+    public function cancelEditSchedule(): void
+    {
+        $this->editingScheduleId = null;
+        $this->scheduleSource = 'municipal';
+        $this->slotName = '';
+        $this->startTime = '07:00';
+        $this->endTime = '09:00';
+        $this->scheduleNotes = '';
+        $this->resetValidation();
+    }
+
     public function saveSchedule(): void
     {
         abort_unless(Auth::user()->can('water.manage'), 403);
@@ -84,22 +112,43 @@ class Index extends Component
             'scheduleNotes' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $schedule = WaterSchedule::query()->create([
+        $payload = [
             'source' => WaterSource::from($validated['scheduleSource']),
             'slot_name' => $validated['slotName'],
             'start_time' => $validated['startTime'],
             'end_time' => $validated['endTime'],
             'notes' => $validated['scheduleNotes'] ?: null,
             'is_active' => true,
-        ]);
+        ];
+
+        $isUpdating = $this->editingScheduleId !== null;
+        if ($isUpdating) {
+            $schedule = WaterSchedule::query()->findOrFail($this->editingScheduleId);
+            $schedule->update($payload);
+        } else {
+            $schedule = WaterSchedule::query()->create($payload);
+        }
 
         if ($this->notifyResidents) {
             $residents = User::query()->where('is_active', true)->role(['Owner', 'Tenant'])->get();
             Notification::send($residents, new WaterScheduleChangedNotification($schedule));
         }
 
-        $this->reset(['slotName', 'scheduleNotes']);
-        session()->flash('status', __('Water supply schedule saved.'));
+        $this->cancelEditSchedule();
+        session()->flash('status', $isUpdating ? __('Water supply schedule updated.') : __('Water supply schedule saved.'));
+    }
+
+    public function deleteSchedule(int $scheduleId): void
+    {
+        abort_unless(Auth::user()->can('water.manage'), 403);
+
+        WaterSchedule::query()->findOrFail($scheduleId)->delete();
+
+        if ($this->editingScheduleId === $scheduleId) {
+            $this->cancelEditSchedule();
+        }
+
+        session()->flash('status', __('Water supply schedule deleted.'));
     }
 
     public function saveLog(): void

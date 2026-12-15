@@ -7,6 +7,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Vendor;
 use App\Models\WaterLog;
+use App\Models\WaterSchedule;
 use App\Models\WaterTanker;
 use App\Models\WorkRequest;
 use App\Notifications\WaterScheduleChangedNotification;
@@ -82,5 +83,55 @@ test('resident can submit water complaint as work request but cannot manage logs
     Livewire::actingAs($tenant)
         ->test(WaterIndex::class)
         ->call('saveTankerOrder')
+        ->assertForbidden();
+});
+
+test('staff/admin can edit and delete schedules, see validation errors, and view pump times in log table', function () {
+    $staff = User::where('email', 'staff@society.test')->firstOrFail();
+    $tenant = User::where('email', 'tenant@society.test')->firstOrFail();
+    $schedule = WaterSchedule::firstOrFail();
+
+    Livewire::actingAs($staff)
+        ->test(WaterIndex::class)
+        ->call('editSchedule', $schedule->id)
+        ->assertSet('editingScheduleId', $schedule->id)
+        ->set('slotName', 'Updated Morning Slot')
+        ->set('startTime', '06:30')
+        ->set('endTime', '08:30')
+        ->set('notifyResidents', false)
+        ->call('saveSchedule')
+        ->assertHasNoErrors()
+        ->assertSet('editingScheduleId', null)
+        ->assertSee('Updated Morning Slot');
+
+    expect($schedule->fresh()->slot_name)->toBe('Updated Morning Slot');
+
+    Livewire::actingAs($staff)
+        ->test(WaterIndex::class)
+        ->call('deleteSchedule', $schedule->id)
+        ->assertDontSee('Updated Morning Slot');
+
+    expect(WaterSchedule::find($schedule->id))->toBeNull();
+
+    Livewire::actingAs($staff)
+        ->test(WaterIndex::class)
+        ->set('slotName', '')
+        ->call('saveSchedule')
+        ->assertHasErrors(['slotName'])
+        ->set('tankName', '')
+        ->call('saveLog')
+        ->assertHasErrors(['tankName'])
+        ->set('tankName', 'Overhead Tank B')
+        ->set('tankLevel', 90)
+        ->set('pumpOn', '2026-12-15T08:00')
+        ->set('pumpOff', '2026-12-15T09:30')
+        ->call('saveLog')
+        ->assertHasNoErrors()
+        ->assertSee('15 Dec, 08:00')
+        ->assertSee('15 Dec, 09:30');
+
+    Livewire::actingAs($tenant)
+        ->test(WaterIndex::class)
+        ->call('deleteSchedule', WaterSchedule::firstOrFail()->id)
         ->assertForbidden();
 });
