@@ -169,22 +169,22 @@
                     <tbody class="divide-y divide-gray-100 bg-white">
                         @forelse ($invoices as $invoice)
                             <tr class="hover:bg-gray-50">
-                                <td class="px-4 py-3 font-medium text-gray-900">{{ $invoice->invoice_no }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">{{ $invoice->invoice_no }}</td>
                                 <td class="px-4 py-3">
-                                    <div class="font-medium text-gray-900">{{ $invoice->flat->flat_no }} ({{ $invoice->flat->bhk }})</div>
+                                    <div class="whitespace-nowrap font-medium text-gray-900">{{ $invoice->flat->flat_no }} ({{ $invoice->flat->bhk }})</div>
                                     <div class="text-xs text-gray-500">{{ $invoice->billedToUser?->name ?? __('Owner') }}</div>
                                 </td>
-                                <td class="px-4 py-3 text-gray-600">{{ $invoice->billing_month }}</td>
-                                <td class="px-4 py-3 text-right text-gray-900">₹{{ number_format((float) $invoice->total, 2) }}</td>
-                                <td class="px-4 py-3 text-right text-emerald-700">₹{{ number_format((float) $invoice->paid, 2) }}</td>
-                                <td class="px-4 py-3 text-right font-semibold text-gray-900">₹{{ number_format($invoice->balanceDue(), 2) }}</td>
-                                <td class="px-4 py-3">
+                                <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $invoice->billing_month }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-right text-gray-900">₹{{ number_format((float) $invoice->total, 2) }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-right text-emerald-700">₹{{ number_format((float) $invoice->paid, 2) }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-right font-semibold text-gray-900">₹{{ number_format($invoice->balanceDue(), 2) }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
                                     <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium
                                         {{ $invoice->status->value === 'paid' ? 'bg-emerald-100 text-emerald-800' : ($invoice->status->value === 'overdue' ? 'bg-red-100 text-red-800' : ($invoice->status->value === 'partial' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800')) }}">
                                         {{ __($invoice->status->label()) }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-3 text-right space-x-2">
+                                <td class="whitespace-nowrap px-4 py-3 text-right space-x-2">
                                     @if ($canManage && $invoice->balanceDue() > 0)
                                         <button type="button" wire:click="openPaymentForm({{ $invoice->id }})" class="text-xs font-semibold text-indigo-600 hover:underline">
                                             {{ __('Record Payment') }}

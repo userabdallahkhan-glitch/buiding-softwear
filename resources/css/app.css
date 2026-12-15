@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-position: right 0.5rem center;
+        padding-right: 2rem;
+    }
+
     html.dark {
         color-scheme: dark;
     }
@@ -15,6 +23,11 @@
     html.dark select,
     html.dark textarea {
         @apply bg-slate-900 border-slate-700 text-slate-100 placeholder-slate-400;
+    }
+
+    html.dark input[type='checkbox'],
+    html.dark input[type='radio'] {
+        @apply bg-slate-900 border-slate-600;
     }
 }
 
@@ -86,4 +99,34 @@ html.dark .border-indigo-100,
 html.dark .border-indigo-200,
 html.dark .border-indigo-300 {
     border-color: rgba(99, 102, 241, 0.4);
+}
+
+html.dark .bg-indigo-100 {
+    background-color: rgba(79, 70, 229, 0.28);
+}
+html.dark .text-indigo-800 {
+    color: #c7d2fe;
+}
+
+html.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.22);
+}
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+    color: #6ee7b7;
+}
+
+html.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark .text-amber-800 {
+    color: #fcd34d;
+}
+
+html.dark .bg-red-100 {
+    background-color: rgba(239, 68, 68, 0.24);
+}
+html.dark .text-red-800,
+html.dark .text-red-700 {
+    color: #fca5a5;
 }

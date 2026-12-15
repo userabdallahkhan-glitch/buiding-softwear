@@ -1,4 +1,4 @@
-<div class="relative w-40 sm:w-72">
+<div class="relative w-36 sm:w-56 md:w-64">
     <input
         type="search"
         wire:model.live.debounce.250ms="query"
